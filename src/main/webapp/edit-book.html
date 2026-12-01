@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Book | BBAU Library</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.form-container {
+    max-width: 550px;
+    margin: 45px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.10);
+}
+.form-container h2 { color: #174ea6; text-align: center; }
+.form-container label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+.form-container input {
+    width: 100%;
+    padding: 11px;
+    margin-top: 6px;
+    box-sizing: border-box;
+}
+.form-container button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 22px;
+    background: #174ea6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Edit Book Details</h2>
+
+    <form action="EditBookServlet" method="post">
+
+        <label>Book ID</label>
+        <input type="number" id="book_id" name="book_id" readonly required>
+
+        <label>Book Title</label>
+        <input type="text" id="title" name="title" required>
+
+        <label>Author</label>
+        <input type="text" id="author" name="author" required>
+
+        <label>Category</label>
+        <input type="text" id="category" name="category" required>
+
+        <label>Quantity</label>
+        <input type="number" id="quantity" name="quantity" required min="0">
+
+        <button type="submit">Update Book</button>
+    </form>
+
+    <p><a href="ManageBooksServlet">Back to Manage Books</a></p>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const bookId = params.get("id");
+
+if (bookId) {
+    fetch("GetBookServlet?id=" + encodeURIComponent(bookId))
+        .then(response => {
+            if (!response.ok) throw new Error("Book not found");
+            return response.json();
+        })
+        .then(book => {
+            document.getElementById("book_id").value = book.book_id;
+            document.getElementById("title").value = book.title;
+            document.getElementById("author").value = book.author;
+            document.getElementById("category").value = book.category;
+            document.getElementById("quantity").value = book.quantity;
+        })
+        .catch(error => {
+            alert("Unable to load book details.");
+        });
+} else {
+    alert("Book ID is missing.");
+}
+</script>
+
+</body>
+</html>

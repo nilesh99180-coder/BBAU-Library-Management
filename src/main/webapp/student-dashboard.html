@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | BBAU Library</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .dashboard {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            background: #173f73;
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            margin-top: 0;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #dce4ee;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .dashboard-card h2 {
+            color: #173f73;
+            font-size: 21px;
+        }
+
+        .dashboard-card p {
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .dashboard-card a {
+            display: inline-block;
+            background: #173f73;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .dashboard-card a:hover {
+            background: #24599a;
+        }
+
+        .dashboard-note {
+            color: #555;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="dashboard">
+
+        <section class="welcome">
+            <h1>Student Dashboard</h1>
+            <a href="LogoutServlet" 
+   style="background-color:#dc3545;
+          color:white;
+          padding:10px 20px;
+          text-decoration:none;
+          border-radius:5px;
+          float:right;">
+    Logout
+</a>
+            <p>Welcome to BBAU Gautam Buddha Central Library.</p>
+            <p>Manage your books and library activities from here.</p>
+        </section>
+
+        <section class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <h2>Search Books</h2>
+                <p>Search books by title, author or category.</p>
+                <a href="SearchBooksServlet">Search Books</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>Issue Book</h2>
+                <p>View available books and check the issue process.</p>
+                <a href="IssueBookServlet">Issue Book</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>My Issued Books</h2>
+                <p>View books issued to your student account.</p>
+               <a href="MyIssuedBooksServlet?view=issued">View Books</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>Return Book</h2>
+                <p>Check your issued books and return details.</p>
+                <a href="MyIssuedBooksServlet?view=return">Return Details</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>Return Date &amp; Fine</h2>
+                <p>Check book due dates and any applicable late fine.</p>
+                <a href="MyIssuedBooksServlet?view=fine">Check Details</a>
+            </div>
+
+        </section>
+
+        <p><a href="login.html">Back to Login</a></p>
+
+    </main>
+    <script>
+window.addEventListener("pageshow", function(event) {
+    if (event.persisted) {
+        window.location.reload();
+    }
+});
+</script>
+</body>
+
+</html>

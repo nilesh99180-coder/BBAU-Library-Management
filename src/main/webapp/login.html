@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portal Login | BBAU Library</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.loginPage {
+	min-height: 75vh;
+	display: grid;
+	place-items: center;
+	padding: 40px 16px;
+	background: #f4f8fd
+}
+
+.loginCard {
+	width: min(430px, 100%);
+	padding: 32px;
+	border: 1px solid #e0e8f3;
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: 0 18px 55px #122c5214
+}
+
+.loginCard h1 {
+	font: 500 34px 'Playfair Display', Georgia, serif;
+	color: #102a56
+}
+
+.loginCard p {
+	font-size: 13px;
+	line-height: 1.7;
+	color: #62718a
+}
+
+.loginCard label {
+	display: block;
+	margin: 16px 0 7px;
+	font-size: 12px;
+	font-weight: bold
+}
+
+.loginCard input, .loginCard select {
+	width: 100%;
+	padding: 12px;
+	border: 1px solid #d7e1ef;
+	border-radius: 5px
+}
+
+.loginCard button {
+	width: 100%;
+	margin-top: 20px;
+	padding: 13px;
+	background: #1c5eb8;
+	color: white;
+	border: 0;
+	border-radius: 5px;
+	font-weight: bold
+}
+
+.note {
+	margin-top: 15px;
+	padding: 12px;
+	background: #fff7e6;
+	color: #795a16;
+	font-size: 11px;
+	line-height: 1.6
+}
+</style>
+</head>
+<body>
+	<div class="top">
+		<span>BBAU · Gautam Buddha Central Library</span><a href="index.html">←
+			Back to home</a>
+	</div>
+	<main class="loginPage">
+		<section class="loginCard">
+			<div class="kicker">LIBRARY PORTAL</div>
+			<h1>Welcome back.</h1>
+			<p>This is only the login page design. Java Servlet and MySQL
+				authentication will be connected in the next step.</p>
+			<form id="loginForm" action="StudentLoginServlet" method="post">
+				<label for="role">Login as</label><select id="role" name="role"><option
+						value="student">Student</option>
+					<option value="librarian">Librarian</option></select><label for="username"
+					id="usernameLabel">Enrollment Number</label><input id="username"
+					name="roll_number" required placeholder="Enter roll number"><label
+					for="password">Password</label> <input id="password"
+					name="password" type="password" required
+					placeholder="Enter password">
+				<button>Continue →</button>
+			</form>
+			<div class="note">
+				<b>Demo only:</b> This form does not authenticate users or store
+				data. Do not enter a real password.
+			</div>
+
+		</section>
+	</main>
+	<footer>
+		<b>BBAU · GAUTAM BUDDHA CENTRAL LIBRARY</b><span>Educational
+			student project · Not an official university service</span>
+	</footer>
+	<script>
+		const role = document.getElementById('role');
+		const usernameLabel = document.getElementById('usernameLabel');
+		const usernameInput = document.getElementById('username');
+		const loginForm = document.getElementById('loginForm');
+
+		function updateLoginField() {
+
+			if (role.value === 'librarian') {
+
+				usernameLabel.textContent = 'Username';
+				usernameInput.placeholder = 'Enter username';
+				usernameInput.name = 'username';
+
+				loginForm.action = 'LibrarianLoginServlet';
+
+			} else {
+
+				usernameLabel.textContent = 'Enrollment Number';
+				usernameInput.placeholder = 'Enter roll number';
+				usernameInput.name = 'roll_number';
+
+				loginForm.action = 'StudentLoginServlet';
+			}
+		}
+
+		role.addEventListener('change', updateLoginField);
+
+		const r = new URLSearchParams(location.search).get('role');
+
+		if (r === 'student' || r === 'librarian') {
+			role.value = r;
+		}
+
+		updateLoginField();
+	</script>
+</body>
+</html>

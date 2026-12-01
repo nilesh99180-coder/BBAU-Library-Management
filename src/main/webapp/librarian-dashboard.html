@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librarian Dashboard | BBAU Library</title>
+    <link rel="stylesheet" href="style.css">
+    
+<style>
+body {
+    background: #f4f7fc;
+    color: #15233b;
+}
+
+.dashboard-container {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 45px 25px;
+}
+
+.dashboard-container > h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 38px;
+    color: #102a56;
+    margin-bottom: 10px;
+}
+
+.dashboard-container > p {
+    color: #62718a;
+    line-height: 1.7;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.feature-card {
+    background: white;
+    padding: 28px 24px;
+    border: 1px solid #e1e9f4;
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(25, 55, 95, 0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 32px rgba(25, 55, 95, 0.13);
+}
+
+.feature-card h3 {
+    color: #102a56;
+    font-size: 19px;
+    margin: 0 0 12px;
+}
+
+.feature-card p {
+    color: #62718a;
+    font-size: 13px;
+    line-height: 1.8;
+    min-height: 46px;
+}
+
+.feature-card a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 11px 20px;
+    background: #1c5eb8;
+    color: white;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.feature-card a:hover {
+    background: #102a56;
+}
+
+.dashboard-container > p:last-child {
+    margin-top: 35px;
+}
+
+@media (max-width: 600px) {
+    .dashboard-container {
+        padding: 28px 16px;
+    }
+
+    .dashboard-container > h2 {
+        font-size: 30px;
+    }
+}
+</style>
+    
+</head>
+<body>
+    <div class="dashboard-container">
+        <h2>Librarian Dashboard</h2>
+       
+
+<a href="LogoutServlet"
+   style="background-color:#dc3545;
+          color:white;
+          padding:10px 20px;
+          text-decoration:none;
+          border-radius:5px;
+          float:right;">
+    Logout
+</a>
+        <p>BBAU Gautam Buddha Central Library</p>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>Manage Books</h3>
+                <p>Add, edit and remove books.</p>
+                <a href="ManageBooksServlet">Open</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>Manage Students</h3>
+                <p>View and manage student records.</p>
+                <a href="ManageStudentsServlet">Open</a>
+                <a href="add-student.html">Add Student</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>Issue &amp; Return</h3>
+                <p>Manage book issue and return records.</p>
+               <a href="IssueReturnServlet">Open</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>Fine Collection</h3>
+                <p>View and record fine payments.</p>
+                <a href="FineCollectionServlet">Open</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>Reports &amp; Overdue</h3>
+                <p>View overdue books and library records.</p>
+                <a href="LibraryReportsServlet">Open</a>
+            </div>
+        </div>
+
+        <p><a href="index.html">Back to Home</a></p>
+    </div>
+    <script>
+window.addEventListener("pageshow", function(event) {
+    if (event.persisted) {
+        window.location.reload();
+    }
+});
+</script>
+</body>
+</html>

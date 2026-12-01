@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Issue Book - BBAU Library</title>
+<style>
+body {
+	font-family: Arial, sans-serif;
+	background: #f0f5ff;
+	margin: 0;
+	padding: 30px;
+}
+
+.container {
+	max-width: 450px;
+	margin: 40px auto;
+	background: white;
+	padding: 25px;
+	border-radius: 12px;
+	box-shadow: 0 4px 15px #0002;
+}
+
+h2 {
+	color: #174ea6;
+	text-align: center;
+}
+
+label {
+	display: block;
+	margin-top: 18px;
+}
+
+input {
+	width: 100%;
+	padding: 11px;
+	margin-top: 7px;
+	box-sizing: border-box;
+}
+
+button {
+	width: 100%;
+	margin-top: 22px;
+	padding: 12px;
+	border: 0;
+	border-radius: 6px;
+	background: #174ea6;
+	color: white;
+	cursor: pointer;
+}
+
+a {
+	display: block;
+	text-align: center;
+	margin-top: 18px;
+}
+</style>
+</head>
+<body>
+	<div class="container">
+		<h2>Issue a Book</h2>
+
+		<form action="IssueBookServlet" method="post">
+			<label for="book_id">Book ID</label> <input type="number"
+				id="book_id" name="book_id" min="1" required>
+
+			<button type="submit">Issue Book</button>
+		</form>
+
+		<a href="SearchBooksServlet">Search Available Books</a> <a
+			href="student-dashboard.html">Back to Dashboard</a>
+	</div>
+</body>
+</html>
